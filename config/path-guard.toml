@@ -1,0 +1,10 @@
+# Settings for bin/path-guard.sh.
+
+# Report entries that are not existing directories.
+warn_missing = true
+
+# Keep empty segments (the current directory) when rebuilding PATH.
+keep_empty = false
+
+# Shown by the .profile snippet when the guard is missing.
+profile_hint = "install path-guard under ~/.local/bin"
