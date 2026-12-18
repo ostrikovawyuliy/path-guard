@@ -47,6 +47,15 @@ assert_eq "config suppresses missing" \
   "{\"duplicates\":[],\"missing\":[],\"clean\":true,\"suggested\":\"$tmp/alpha:$tmp/gone\"}" \
   "$out"
 
+printf 'keep_empty = true\n' > "$tmp/keep.toml"
+out=$("$guard" --path "$tmp/alpha::$tmp/alpha" --config "$tmp/keep.toml" --format json)
+assert_eq "keep empty segment" \
+  "{\"duplicates\":[\"$tmp/alpha\"],\"missing\":[],\"clean\":false,\"suggested\":\"$tmp/alpha:\"}" \
+  "$out"
+
+"$guard" --path "$tmp/alpha" --format bogus >/dev/null 2>&1
+assert_eq "bad format exit code" 2 "$?"
+
 printf '\n%d passed, %d failed\n' "$pass" "$fail"
 if [ "$fail" -gt 0 ]; then
   exit 1
